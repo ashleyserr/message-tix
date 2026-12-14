@@ -42,16 +42,16 @@ app.post('/api/messages', async(req,res) => {
 });
 
 app.put('/api/messages/:id', async (req, res) => {
+    const { completed, resolution_notes } = req.body;
+    const { id } = req.params;
     try {
-        const id = Number(req.params.id);
-        const { completed } = req.body;
-
         const result = await pool.query(
             `UPDATE messages
-             SET completed = $1
-             WHERE id = $2
+             SET completed = COALESCE($1, completed),
+                resolution_notes = COALESCE($2, resolution_notes)
+             WHERE id = $3
              RETURNING *`,
-            [completed, id]
+            [completed ?? null, resolution_notes ?? null, id]
         );
 
         if (result.rows.length === 0) {

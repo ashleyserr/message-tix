@@ -28,9 +28,9 @@ export default function MsgForm({addMsg}) {
     
     return (
         <form className='msg-form' onSubmit={handleSubmit} >
-            <div id="input">
+            <div className="form-content">
                 <h2>New Message</h2>
-                <div>
+                <div className='form-group'>
                     <label>Caller Name</label>
                     <input 
                         type = "text" 
@@ -38,7 +38,7 @@ export default function MsgForm({addMsg}) {
                         value={caller}
                         onChange={(e) => setCaller(e.target.value)}/>
                 </div>
-                <div>
+                <div className='form-group'>
                     <label>Caller Phone</label>
                     <input 
                         type='tel' 
@@ -46,7 +46,7 @@ export default function MsgForm({addMsg}) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}/>
                 </div>
-                <div>
+                <div className='form-group'>
                     <label>Message for</label>
                     <input 
                         type='text' 
@@ -54,14 +54,14 @@ export default function MsgForm({addMsg}) {
                         value={employee}
                         onChange={(e) => setEmployee(e.target.value)}/>
                 </div>
-                <div>
+                <div className='form-group'>
                     <label>message details</label>
                     <textarea 
                         placeholder='Enter message details'
                         value={msg}
                         onChange={(e) => setMsg(e.target.value)}></textarea>
                 </div>
-                <div>
+                <div className='form-group'>
                     <label>Priority</label>
                     <div id="prt">
                     <select
@@ -73,7 +73,7 @@ export default function MsgForm({addMsg}) {
                     </div>
                 </div>
 
-                <button type='submit'>Create Message</button>
+                <button className="submit-btn" type='submit'>Create Message</button>
             </div>
 
         </form>

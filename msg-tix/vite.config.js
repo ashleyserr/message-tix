@@ -8,4 +8,7 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  resolve: {
+    jsconfigPaths: true,
+  },
 })
